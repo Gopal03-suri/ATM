@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Online Banking</title>
+    <link rel="icon" href="OIP.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="atm.css">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const BankingApp = () => {
+            const [currentScreen, setCurrentScreen] = useState('welcome');
+            const [users, setUsers] = useState(() => JSON.parse(localStorage.getItem('bankUsers')) || []);
+            const [currentUser, setCurrentUser] = useState(null);
+            const [currentPin, setCurrentPin] = useState('');
+            const [loginAttempts, setLoginAttempts] = useState(3);
+            const [message, setMessage] = useState('');
+            const [bankName, setBankName] = useState('SecureBank');
+
+            const WelcomeScreen = () => (
+                <div className="gov-bank-page">
+                    <header className="gov-header">
+                        <div className="header-top">
+                            <div className="gov-emblem">
+                                <img src="symbol.png" alt="Symbol" />
+                            </div>
+                            <div className="header-text">
+                             <h2>BHARTIYA RASHTRIYA BANK</h2>
+
+                                <h1>भारतीय राष्ट्रीय बैंक</h1>
+\                                <p>Government of India Undertaking</p>
+                            </div>
+                            
+                        </div>
+                        <nav className="main-nav">
+                            <ul>
+                                <li><a href="#">Home</a></li>
+                                <li><a href="#">About Us</a></li>
+                                <li><a href="#">Products & Services</a></li>
+                                <li><a href="#">Digital Banking</a></li>
+                                <li><a href="#">Customer Care</a></li>
+                                <li><a href="#">Careers</a></li>
+                            </ul>
+                        </nav>
+                    </header>
+
+                    <main className="main-content">
+                        <div className="hero-banner">
+                            <div className="banner-content">
+                                <div className="banner-text">
+                                    
+                                    <h3>Your Trusted Banking Partner</h3>
+                                    <h2>आपका विश्वसनीय बैंकिंग साथी</h2>
+                                    <p>देश की सेवा में 55 वर्षों से | Serving the Nation for 55 Years</p>
+                                    <div className="cta-buttons">
+                                        <button className="cta-primary" onClick={() => setCurrentScreen('login')}>
+                                            🔐 Internet Banking Login
+                                        </button>
+                                        <button className="cta-secondary" onClick={() => setCurrentScreen('register')}>
+                                            📝 Open New Account
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="banner-image">
+                                    <div className="india-map">🇮🇳</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="services-grid">
+                            <div className="service-category">
+                                <h3>🏦 Banking Services</h3>
+                                <div className="service-items">
+                                    <div className="service-item" onClick={() => setCurrentScreen('login')}>
+                                        <span className="icon">💳</span>
+                                        <span>Internet Banking</span>
+                                    </div>
+                                    <div className="service-item">
+                                        <span className="icon">📱</span>
+                                        <span>Mobile Banking</span>
+                                    </div>
+                                    <div className="service-item">
+                                        <span className="icon">🏧</span>
+                                        <span>ATM Services</span>
+                                    </div>
+                                    <div className="service-item">
+                                        <span className="icon">💰</span>
+                                        <span>Fixed Deposits</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="service-category">
+                                <h3>🏠 Loan Services</h3>
+                                <div className="service-items">
+                                    <div className="service-item">
+                                        <span className="icon">🏠</span>
+                                        <span>Home Loans</span>
+                                    </div>
+                                    <div className="service-item">
+                                        <span className="icon">🚗</span>
+                                        <span>Vehicle Loans</span>
+                                    </div>
+                                    <div className="service-item">
+                                        <span className="icon">🎓</span>
+                                        <span>Education Loans</span>
+                                    </div>
+                                    <div className="service-item">
+                                        <span className="icon">💼</span>
+                                        <span>Business Loans</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="announcements">
+                            <div className="announcement-header">
+                                <h3>📢 Important Announcements</h3>
+                            </div>
+                            <div className="announcement-list">
+                                <div className="announcement-item">
+                                    <span className="date">15 Dec 2024</span>
+                                    <span className="text">New Year Banking Hours - Special Timings</span>
+                                </div>
+                                <div className="announcement-item">
+                                    <span className="date">10 Dec 2024</span>
+                                    <span className="text">Digital India Initiative - Go Cashless Campaign</span>
+                                </div>
+                                <div className="announcement-item">
+                                    <span className="date">05 Dec 2024</span>
+                                    <span className="text">Interest Rate Revision - Home Loans</span>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+
+                    <footer className="gov-footer">
+                        <div className="footer-content">
+                            <div className="footer-section">
+                                <h4>Quick Links</h4>
+                                <ul>
+                                    <li><a href="#">RTI</a></li>
+                                    <li><a href="#">Grievance</a></li>
+                                    <li><a href="#">Tenders</a></li>
+                                    <li><a href="#">Careers</a></li>
+                                </ul>
+                            </div>
+                            <div className="footer-section">
+                                <h4>Services</h4>
+                                <ul>
+                                    <li><a href="#">Deposits</a></li>
+                                    <li><a href="#">Loans</a></li>
+                                    <li><a href="#">Cards</a></li>
+                                    <li><a href="#">Insurance</a></li>
+                                </ul>
+                            </div>
+                            <div className="footer-section">
+                                <h4>Contact</h4>
+                                <p>📞 1800-123-4567</p>
+                                <p>✉️ gopal@bharatbank.gov.in</p>
+                                <p>🏢 New Delhi, India</p>
+                            </div>
+                        </div>
+                        <div className="footer-bottom">
+                            <p>© 2024 Bhartiya Rashtriya Bank. All Rights Reserved. | Privacy Policy | Terms & Conditions</p>
+                            <p>Best viewed in Chrome, Firefox, Safari, Edge browsers</p>
+                        </div>
+                    </footer>
+                </div>
+            );
+
+            const RegisterScreen = () => {
+                const [formData, setFormData] = useState({
+                    name: '', email: '', phone: '', bankName: '', pin: '', cardNumber: '', deposit: ''
+                });
+                const [regMessage, setRegMessage] = useState('');
+
+                const handleRegister = () => {
+                    const { name, email, phone, bankName, pin, cardNumber, deposit } = formData;
+                    
+                    if (!name || !email || !phone || !bankName || pin.length !== 4 || cardNumber.length !== 12 || deposit < 100) {
+                        setRegMessage({ text: 'Please fill all fields correctly', type: 'error' });
+                        return;
+                    }
+
+                    if (users.find(user => user.email === email || user.cardNumber === cardNumber)) {
+                        setRegMessage({ text: 'Email or Card Number already registered', type: 'error' });
+                        return;
+                    }
+
+                    const accountNumber = 'ACC' + Date.now().toString().slice(-8);
+                    const newUser = {
+                        name, email, phone, bankName, pin, cardNumber,
+                        balance: parseFloat(deposit),
+                        accountNumber,
+                        transactions: [{
+                            type: 'deposit', amount: parseFloat(deposit),
+                            date: new Date().toLocaleString(),
+                            description: 'Initial deposit'
+                        }]
+                    };
+
+                    const updatedUsers = [...users, newUser];
+                    setUsers(updatedUsers);
+                    localStorage.setItem('bankUsers', JSON.stringify(updatedUsers));
+                    setRegMessage({ text: 'Account created successfully!', type: 'success' });
+                    
+                    setTimeout(() => {
+                        setFormData({ name: '', email: '', phone: '', bankName: '', pin: '', cardNumber: '', deposit: '' });
+                        setCurrentScreen('login');
+                    }, 2000);
+                };
+
+                return (
+                    <div className="gov-bank-page">
+                        <header className="gov-header">
+                            <div className="header-top">
+                                <div className="gov-emblem">
+                                    <img src="symbol.png" alt="Symbol" />
+                                </div>
+                                <div className="header-text">
+                                    <h1>भारतीय राष्ट्रीय बैंक</h1>
+                                    <h2>ACCOUNT OPENING PORTAL</h2>
+                                    <p>New Account Registration | नया खाता पंजीकरण</p>
+                                </div>
+                                <div className="header-right">
+                                    <div className="security-info">
+                                        <div className="security-badge">🔒 Secure Application</div>
+                                        <div className="lang-switch">हिंदी | English</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <nav className="main-nav">
+                                <ul>
+                                    <li><a href="#" onClick={() => setCurrentScreen('welcome')}>Home</a></li>
+                                    <li><a href="#" onClick={() => setCurrentScreen('login')}>Login</a></li>
+                                    <li><a href="#" className="active">Open Account</a></li>
+                                    <li><a href="#">Products & Services</a></li>
+                                    <li><a href="#">Customer Care</a></li>
+                                    <li><a href="#">Branch Locator</a></li>
+                                </ul>
+                            </nav>
+                        </header>
+
+                        <main className="register-content">
+                            <div className="register-container">
+                                <div className="register-header">
+                                    <h2>📝 खाता खोलने का आवेदन</h2>
+                                    <h3>Account Opening Application</h3>
+                                    <p>Complete the form below to open your new banking account with us</p>
+                                    <div className="security-notice">
+                                        🛡️ Your personal information is protected with bank-level security
+                                    </div>
+                                </div>
+
+                                <div className="application-form">
+                                    <div className="form-section">
+                                        <h3>👤 व्यक्तिगत जानकारी | Personal Information</h3>
+                                        <div className="input-group">
+                                            <label>Full Legal Name *</label>
+                                            <input type="text" placeholder="Enter your full name as per government ID" value={formData.name}
+                                                onChange={(e) => setFormData({...formData, name: e.target.value})} />
+                                        </div>
+                                        <div className="input-group">
+                                            <label>Email Address *</label>
+                                            <input type="email" placeholder="Enter your email address" value={formData.email}
+                                                onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                                        </div>
+                                        <div className="input-group">
+                                            <label>Mobile Number *</label>
+                                            <input type="tel" placeholder="Enter your 10-digit mobile number" value={formData.phone}
+                                                onChange={(e) => setFormData({...formData, phone: e.target.value})} />
+                                        </div>
+                                    </div>
+
+                                    <div className="form-section">
+                                        <h3>🏦 बैंकिंग विवरण | Banking Details</h3>
+                                        <div className="input-group">
+                                            <label>Preferred Branch Name *</label>
+                                            <input type="text" placeholder="Enter your preferred branch name" value={formData.bankName}
+                                                onChange={(e) => setFormData({...formData, bankName: e.target.value})} />
+                                        </div>
+                                        <div className="input-group">
+                                            <label>Debit Card Number (12 digits) *</label>
+                                            <input type="text" placeholder="Enter your 12-digit debit card number" maxLength="12" value={formData.cardNumber}
+                                                onChange={(e) => setFormData({...formData, cardNumber: e.target.value})} />
+                                        </div>
+                                        <div className="input-group">
+                                            <label>Create ATM PIN (4 digits) *</label>
+                                            <input type="password" placeholder="Create a secure 4-digit PIN" maxLength="4" value={formData.pin}
+                                                onChange={(e) => setFormData({...formData, pin: e.target.value})} />
+                                        </div>
+                                        <div className="input-group">
+                                            <label>Initial Deposit Amount (₹100 minimum) *</label>
+                                            <input type="number" placeholder="Enter initial deposit amount" min="100" value={formData.deposit}
+                                                onChange={(e) => setFormData({...formData, deposit: e.target.value})} />
+                                        </div>
+                                    </div>
+
+                                    <div className="form-actions">
+                                        <button type="button" onClick={handleRegister} className="primary-btn">
+                                            📝 Submit Application
+                                        </button>
+                                        <button type="button" onClick={() => setCurrentScreen('welcome')} className="secondary-btn">
+                                            ❌ Cancel Application
+                                        </button>
+                                    </div>
+
+                                    {regMessage && <div className={`message ${regMessage.type}`}>{regMessage.text}</div>}
+                                </div>
+
+                                <div className="application-info">
+                                    <h4>📜 Required Documents</h4>
+                                    <ul>
+                                        <li>Aadhaar Card (Mandatory)</li>
+                                        <li>PAN Card (Mandatory)</li>
+                                        <li>Address Proof (Utility Bill/Passport)</li>
+                                        <li>Income Proof (Salary Slip/ITR)</li>
+                                        <li>Passport Size Photographs (2 copies)</li>
+                                    </ul>
+                                    <div className="processing-info">
+                                        <p><strong>Processing Time:</strong> 3-5 working days</p>
+                                        <p><strong>Account Activation:</strong> Within 24 hours of approval</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <footer className="gov-footer">
+                            <div className="footer-content">
+                                <div className="footer-section">
+                                    <h4>📝 Account Types</h4>
+                                    <ul>
+                                        <li><a href="#">Savings Account</a></li>
+                                        <li><a href="#">Current Account</a></li>
+                                        <li><a href="#">Salary Account</a></li>
+                                        <li><a href="#">Senior Citizen Account</a></li>
+                                    </ul>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>📞 Application Support</h4>
+                                    <div className="contact-info">
+                                        <p><strong>Helpline:</strong> 1800-123-4567</p>
+                                        <p><strong>Email:</strong> accounts@bharatbank.gov.in</p>
+                                        <p><strong>Branch Locator:</strong> 1800-456-7890</p>
+                                    </div>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>🛡️ Security & Privacy</h4>
+                                    <div className="security-badges">
+                                        <div className="badge">RBI Approved</div>
+                                        <div className="badge">DICGC Insured</div>
+                                        <div className="badge">ISO Certified</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="footer-bottom">
+                                <p>© 2024 भारतीय राष्ट्रीय बैंक | All account applications are subject to bank's terms and conditions.</p>
+                                <p>Your application will be processed as per RBI guidelines and bank policies.</p>
+                            </div>
+                        </footer>
+                    </div>
+                );
+            };
+
+            const LoginScreen = () => {
+                const [loginStep, setLoginStep] = useState('email');
+                const [emailOrPhone, setEmailOrPhone] = useState('');
+                const [loginMessage, setLoginMessage] = useState('');
+                const [foundUser, setFoundUser] = useState(null);
+                const [localPin, setLocalPin] = useState('');
+
+                const addDigit = (digit) => {
+                    if (localPin.length < 4) {
+                        setLocalPin(localPin + digit);
+                    }
+                };
+
+                const clearPin = () => setLocalPin('');
+
+                const handleEmailSubmit = () => {
+                    if (!emailOrPhone) {
+                        setLoginMessage({ text: 'Please enter email or phone number', type: 'error' });
+                        return;
+                    }
+
+                    const user = users.find(u => u.email === emailOrPhone || u.phone === emailOrPhone);
+                    
+                    if (user) {
+                        setFoundUser(user);
+                        setLoginStep('pin');
+                        setLoginMessage('');
+                        setLocalPin('');
+                    } else {
+                        setLoginMessage({ text: 'Email or phone number not found', type: 'error' });
+                    }
+                };
+
+                const handlePinLogin = () => {
+                    if (localPin.length !== 4) {
+                        setLoginMessage({ text: 'Please enter complete 4-digit PIN', type: 'error' });
+                        return;
+                    }
+
+                    if (foundUser && foundUser.pin === localPin) {
+                        setCurrentUser(foundUser);
+                        setBankName(foundUser.bankName);
+                        setCurrentScreen('dashboard');
+                        setLoginAttempts(3);
+                    } else {
+                        const newAttempts = loginAttempts - 1;
+                        setLoginAttempts(newAttempts);
+                        if (newAttempts > 0) {
+                            setLoginMessage({ text: `Invalid PIN. ${newAttempts} attempts remaining.`, type: 'error' });
+                        } else {
+                            setLoginMessage({ text: 'Account temporarily locked. Try again later.', type: 'error' });
+                        }
+                        setLocalPin('');
+                    }
+                };
+
+                const PinDisplay = () => (
+                    <div className="pin-display">
+                        {[0, 1, 2, 3].map(i => (
+                            <span key={i} className={`pin-dot ${i < localPin.length ? 'filled' : ''}`}></span>
+                        ))}
+                    </div>
+                );
+
+                const Keypad = () => (
+                    <div className="keypad">
+                        {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
+                            <button key={num} className="key" onClick={() => addDigit(num.toString())}>{num}</button>
+                        ))}
+                        <button className="key clear" onClick={clearPin}>Clear</button>
+                        <button className="key" onClick={() => addDigit('0')}>0</button>
+                        <button className="key enter" onClick={handlePinLogin}>Enter</button>
+                    </div>
+                );
+
+                if (loginStep === 'email') {
+                    return (
+                        <div className="gov-bank-page">
+                            <header className="gov-header">
+                                <div className="header-top">
+                                    <div className="gov-emblem">
+                                        <img src="symbol.png" alt="Symbol" />
+                                    </div>
+                                    <div className="header-text">
+                                        <h1>भारतीय राष्ट्रीय बैंक</h1>
+                                        <h2>INTERNET BANKING LOGIN</h2>
+                                        <p>Secure Access Portal | सुरक्षित पहुंच पोर्टल</p>
+                                    </div>
+                                    <div className="header-right">
+                                        <div className="security-info">
+                                            <div className="security-badge">🔒 SSL Secured</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <nav className="main-nav">
+                                    <ul>
+                                        <li><a href="#" onClick={() => setCurrentScreen('welcome')}>Home</a></li>
+                                        <li><a href="#" className="active">Login</a></li>
+                                        <li><a href="#" onClick={() => setCurrentScreen('register')}>Register</a></li>
+                                        <li><a href="#">Customer Care</a></li>
+                                        <li><a href="#">Branch Locator</a></li>
+                                        <li><a href="#">Help</a></li>
+                                    </ul>
+                                </nav>
+                            </header>
+
+                            <main className="login-content">
+                                <div className="login-container">
+                                    <div className="login-header">
+                                        <h2>🔐 आपके खाते में लॉगिन करें</h2>
+                                        <h3>Login to Your Account</h3>
+                                        <p>Enter your registered email or phone number to continue</p>
+                                        <div className="security-notice">
+                                            🛡️ Your session is protected with 256-bit SSL encryption
+                                        </div>
+                                    </div>
+                                    <div className="login-form">
+                                        <div className="input-group">
+                                            <label>Email Address or Phone Number</label>
+                                            <input type="text" placeholder="Enter your email or phone number" value={emailOrPhone}
+                                                onChange={(e) => setEmailOrPhone(e.target.value)} />
+                                        </div>
+                                        <div className="form-actions">
+                                            <button type="button" onClick={handleEmailSubmit} className="primary-btn">
+                                                ➡️ Continue to PIN Entry
+                                            </button>
+                                            <button type="button" onClick={() => setCurrentScreen('welcome')} className="link-btn">
+                                                ← Back to Home
+                                            </button>
+                                        </div>
+                                        {loginMessage && <div className={`message ${loginMessage.type}`}>{loginMessage.text}</div>}
+                                    </div>
+                                    <div className="login-help">
+                                        <h4>Need Help?</h4>
+                                        <ul>
+                                            <li><a href="#">Forgot Login Details?</a></li>
+                                            <li><a href="#">First Time User?</a></li>
+                                            <li><a href="#">Contact Customer Care</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </main>
+
+                            <footer className="gov-footer">
+                                <div className="footer-content">
+                                    <div className="footer-section">
+                                        <h4>🔗 Important Links</h4>
+                                        <ul>
+                                            <li><a href="#">Security Guidelines</a></li>
+                                            <li><a href="#">Terms of Service</a></li>
+                                            <li><a href="#">Privacy Policy</a></li>
+                                            <li><a href="#">Fraud Prevention</a></li>
+                                        </ul>
+                                    </div>
+                                    <div className="footer-section">
+                                        <h4>📞 Customer Support</h4>
+                                        <div className="contact-info">
+                                            <p><strong>24x7 Helpline:</strong> 1800-123-4567</p>
+                                            <p><strong>Email:</strong> support@bharatbank.gov.in</p>
+                                            <p><strong>Technical Support:</strong> 1800-456-7890</p>
+                                        </div>
+                                    </div>
+                                    <div className="footer-section">
+                                        <h4>🛡️ Security Information</h4>
+                                        <div className="security-badges">
+                                            <div className="badge">SSL Secured</div>
+                                            <div className="badge">256-bit Encryption</div>
+                                            <div className="badge">RBI Approved</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="footer-bottom">
+                                    <p>© 2024 भारतीय राष्ट्रीय बैंक | Bhartiya Rashtriya Bank. All Rights Reserved.</p>
+                                    <p>Never share your login credentials. Bank never asks for PIN/Password via email or SMS.</p>
+                                </div>
+                            </footer>
+                        </div>
+                    );
+                }
+
+                return (
+                    <div className="gov-bank-page">
+                        <header className="gov-header">
+                            <div className="header-top">
+                                <div className="gov-emblem">
+                                    <img src="symbol.png" alt="Symbol" />
+                                </div>
+                                <div className="header-text">
+                                    <h1>{foundUser?.bankName}</h1>
+                                    <h2>PIN VERIFICATION</h2>
+                                    <p>Secure PIN Entry | सुरक्षित पिन प्रविष्टि</p>
+                                </div>
+                                <div className="header-right">
+                                    <div className="user-session">
+                                        <span>User: {foundUser?.name}</span>
+                                        <div className="session-timer">⏱️ Session Active</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+
+                        <main className="pin-content">
+                            <div className="pin-container">
+                                <div className="pin-header">
+                                    <h2>🔐 Welcome Back, {foundUser?.name}</h2>
+                                    <p>Please enter your 4-digit ATM PIN to access your account</p>
+                                    <div className="security-notice">
+                                        ⚠️ For your security, do not share your PIN with anyone
+                                    </div>
+                                </div>
+                                <div className="pin-entry">
+                                    <div className="pin-section">
+                                        <PinDisplay />
+                                        <Keypad />
+                                    </div>
+                                    <button type="button" onClick={() => {setLoginStep('email'); setLocalPin(''); setFoundUser(null); setLoginMessage('');}} className="link-btn">
+                                        ← Back to Email Entry
+                                    </button>
+                                </div>
+                                <div className="login-info">
+                                    {loginMessage ? (
+                                        <div className={`alert ${loginMessage.type}`}>{loginMessage.text}</div>
+                                    ) : (
+                                        <div className="attempts-info">
+                                            🛡️ Login attempts remaining: <strong>{loginAttempts}</strong>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </main>
+
+                        <footer className="gov-footer">
+                            <div className="footer-content">
+                                <div className="footer-section">
+                                    <h4>🔒 Security Tips</h4>
+                                    <ul>
+                                        <li>Never share your PIN</li>
+                                        <li>Always logout after use</li>
+                                        <li>Use secure networks only</li>
+                                        <li>Report suspicious activity</li>
+                                    </ul>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>📞 Emergency Contact</h4>
+                                    <div className="contact-info">
+                                        <p><strong>Block Card:</strong> 1800-111-2222</p>
+                                        <p><strong>Report Fraud:</strong> 1800-333-4444</p>
+                                        <p><strong>Technical Help:</strong> 1800-555-6666</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="footer-bottom">
+                                <p>© 2024 {foundUser?.bankName}. Secure Banking Portal | Session ID: {Date.now().toString().slice(-6)}</p>
+                            </div>
+                        </footer>
+                    </div>
+                );
+            };
+
+            const DashboardScreen = () => {
+                const [transactionType, setTransactionType] = useState('');
+                const [amount, setAmount] = useState('');
+                const [transferEmail, setTransferEmail] = useState('');
+                const [showHistory, setShowHistory] = useState(false);
+
+                const updateUserData = (updatedUser) => {
+                    const userIndex = users.findIndex(u => u.email === updatedUser.email);
+                    const updatedUsers = [...users];
+                    updatedUsers[userIndex] = updatedUser;
+                    setUsers(updatedUsers);
+                    setCurrentUser(updatedUser);
+                    localStorage.setItem('bankUsers', JSON.stringify(updatedUsers));
+                };
+
+                const handleTransaction = () => {
+                    const amt = parseFloat(amount);
+                    if (amt <= 0) return;
+
+                    const updatedUser = { ...currentUser };
+
+                    if (transactionType === 'deposit') {
+                        updatedUser.balance += amt;
+                        updatedUser.transactions.unshift({
+                            type: 'deposit', amount: amt,
+                            date: new Date().toLocaleString(),
+                            description: 'Cash deposit'
+                        });
+                        setMessage(`Successfully deposited $${amt.toFixed(2)}`);
+                    } else if (transactionType === 'withdraw') {
+                        if (amt > updatedUser.balance) {
+                            setMessage('Insufficient balance');
+                            return;
+                        }
+                        updatedUser.balance -= amt;
+                        updatedUser.transactions.unshift({
+                            type: 'withdraw', amount: amt,
+                            date: new Date().toLocaleString(),
+                            description: 'Cash withdrawal'
+                        });
+                        setMessage(`Successfully withdrawn $${amt.toFixed(2)}`);
+                    } else if (transactionType === 'transfer') {
+                        if (amt > updatedUser.balance) {
+                            setMessage('Insufficient balance');
+                            return;
+                        }
+                        const recipient = users.find(u => u.email === transferEmail);
+                        if (!recipient) {
+                            setMessage('Recipient not found');
+                            return;
+                        }
+                        updatedUser.balance -= amt;
+                        updatedUser.transactions.unshift({
+                            type: 'transfer', amount: amt,
+                            date: new Date().toLocaleString(),
+                            description: `Transfer to ${recipient.name}`
+                        });
+                        setMessage(`Successfully transferred $${amt.toFixed(2)} to ${recipient.name}`);
+                    }
+
+                    updateUserData(updatedUser);
+                    setTransactionType('');
+                    setAmount('');
+                    setTransferEmail('');
+                    setTimeout(() => setMessage(''), 3000);
+                };
+
+                const logout = () => {
+                    setCurrentUser(null);
+                    setBankName('SecureBank');
+                    setCurrentScreen('welcome');
+                };
+
+                return (
+                    <div className="gov-bank-page">
+                        <header className="gov-header">
+                            <div className="header-top">
+                                <div className="gov-emblem">
+                                    <img src="symbol.png" alt="Symbol" />
+                                </div>
+                                <div className="header-text">
+                                    <h1>{currentUser.bankName}</h1>
+                                    <h2>INTERNET BANKING PORTAL</h2>
+                                    <p>Secure Online Banking Services</p>
+                                </div>
+                                <div className="header-right">
+                                    <div className="user-info">
+                                        <span>Welcome, {currentUser.name}</span>
+                                        <button onClick={logout} className="logout-btn">Logout</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <nav className="main-nav">
+                                <ul>
+                                    <li><a href="#" className="active">Dashboard</a></li>
+                                    <li><a href="#">Account Summary</a></li>
+                                    <li><a href="#">Fund Transfer</a></li>
+                                    <li><a href="#">Bill Payments</a></li>
+                                    <li><a href="#">Statements</a></li>
+                                    <li><a href="#">Profile</a></li>
+                                </ul>
+                            </nav>
+                        </header>
+
+                        <main className="dashboard-content">
+                            <div className="account-overview">
+                                <div className="balance-card">
+                                    <h3>Account Balance</h3>
+                                    <div className="balance-amount">₹{currentUser.balance.toFixed(2)}</div>
+                                    <p>Account: {currentUser.accountNumber}</p>
+                                    <p>Card: {currentUser.cardNumber}</p>
+                                </div>
+                            </div>
+
+                            <div className="quick-services">
+                                <h3>Quick Services</h3>
+                                <div className="services">
+                                    <button onClick={() => setTransactionType('deposit')} className="service-btn">💰 Deposit</button>
+                                    <button onClick={() => setTransactionType('withdraw')} className="service-btn">💸 Withdraw</button>
+                                    <button onClick={() => setTransactionType('transfer')} className="service-btn">🔄 Transfer</button>
+                                    <button onClick={() => setShowHistory(!showHistory)} className="service-btn">📊 History</button>
+                                </div>
+                            </div>
+
+                            {transactionType && (
+                                <div className="transaction-section">
+                                    <h3>{transactionType.charAt(0).toUpperCase() + transactionType.slice(1)} Money</h3>
+                                    <input type="number" placeholder="Enter amount" value={amount}
+                                        onChange={(e) => setAmount(e.target.value)} />
+                                    {transactionType === 'transfer' && (
+                                        <input type="email" placeholder="Recipient email" value={transferEmail}
+                                            onChange={(e) => setTransferEmail(e.target.value)} />
+                                    )}
+                                    <button onClick={handleTransaction} className="primary-btn">Confirm</button>
+                                    <button onClick={() => setTransactionType('')} className="secondary-btn">Cancel</button>
+                                </div>
+                            )}
+
+                            {showHistory && (
+                                <div className="history-section">
+                                    <h3>Transaction History</h3>
+                                    <div>
+                                        {currentUser.transactions.map((t, index) => (
+                                            <div key={index} className="transaction-item">
+                                                <span className={t.type}>{t.type.toUpperCase()}</span>
+                                                <span>₹{t.amount.toFixed(2)}</span>
+                                                <span>{t.description}</span>
+                                                <span>{t.date}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <button onClick={() => setShowHistory(false)} className="secondary-btn">Close</button>
+                                </div>
+                            )}
+
+                            {message && <div className="message">{message}</div>}
+                        </main>
+
+                        <footer className="gov-footer">
+                            <div className="footer-content">
+                                <div className="footer-section">
+                                    <h4>🔗 Quick Links</h4>
+                                    <ul>
+                                        <li><a href="#">Change PIN</a></li>
+                                        <li><a href="#">Block Card</a></li>
+                                        <li><a href="#">Download Statement</a></li>
+                                        <li><a href="#">Customer Support</a></li>
+                                    </ul>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>🏦 Account Services</h4>
+                                    <ul>
+                                        <li><a href="#">Fund Transfer</a></li>
+                                        <li><a href="#">Bill Payments</a></li>
+                                        <li><a href="#">Fixed Deposits</a></li>
+                                        <li><a href="#">Loan EMI</a></li>
+                                    </ul>
+                                </div>
+                                <div className="footer-section">
+                                    <h4>📞 Support</h4>
+                                    <div className="contact-info">
+                                        <p><strong>24x7 Helpline:</strong> 1800-123-4567</p>
+                                        <p><strong>Email:</strong> support@bharatbank.gov.in</p>
+                                        <p><strong>Session Timeout:</strong> 15 minutes</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="footer-bottom">
+                                <div className="footer-legal">
+                                    <p>© 2024 {currentUser.bankName}. All Rights Reserved. | Secure Banking Portal</p>
+                                    <div className="security-info">
+                                        <span>🔒 SSL Secured</span> |
+                                        <span>🛡️ 256-bit Encryption</span> |
+                                        <span>⏰ Last Login: {new Date().toLocaleString()}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </footer>
+                    </div>
+                );
+            };
+
+            const renderScreen = () => {
+                switch (currentScreen) {
+                    case 'welcome': return <WelcomeScreen />;
+                    case 'register': return <RegisterScreen />;
+                    case 'login': return <LoginScreen />;
+                    case 'dashboard': return <DashboardScreen />;
+                    default: return <WelcomeScreen />;
+                }
+            };
+
+            return (
+                <div className="banking-container">
+                    {renderScreen()}
+                </div>
+            );
+        };
+
+        ReactDOM.render(<BankingApp />, document.getElementById('root'));
+    </script>
+</body>
+</html>
